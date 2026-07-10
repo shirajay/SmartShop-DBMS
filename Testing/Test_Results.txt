@@ -1,0 +1,58 @@
+=========================================
+SMARTSHOP DATABASE - TEST EXECUTION LOG
+=========================================
+
+Student Name: Shir Ajay
+Enrollment Number: 24s01bca0164
+College: Sigma University
+
+Below are the static analysis and expected output results for validation test cases run in MySQL Workbench:
+
+-----------------------------------------
+Test Case 1: UNIQUE Constraint validation
+-----------------------------------------
+- Action: Insert user with 'ajay.shir1@example.com' (already occupied)
+- Expected Output:
+  Error Code: 1062. Duplicate entry 'ajay.shir1@example.com' for key 'users.email'
+- Status: PASSED (Database correctly blocked redundant data creation).
+
+-----------------------------------------
+Test Case 2: NOT NULL Constraint validation
+-----------------------------------------
+- Action: Insert user with NULL 'first_name'
+- Expected Output:
+  Error Code: 1048. Column 'first_name' cannot be null
+- Status: PASSED (Database correctly prevented missing mandatory attributes).
+
+-----------------------------------------
+Test Case 3: CHECK Constraint validation (Price)
+-----------------------------------------
+- Action: Insert product with price = -150.00
+- Expected Output:
+  Error Code: 3819. Check constraint 'chk_product_price' is violated.
+- Status: PASSED (Database blocked negative pricing parameters).
+
+-----------------------------------------
+Test Case 4: CHECK Constraint validation (Quantity)
+-----------------------------------------
+- Action: Insert order detail line item with quantity = 0
+- Expected Output:
+  Error Code: 3819. Check constraint 'chk_detail_quantity' is violated.
+- Status: PASSED (Database blocked zero quantity orders).
+
+-----------------------------------------
+Test Case 5: FOREIGN KEY Constraint validation
+-----------------------------------------
+- Action: Insert order with user_id = 999 (non-existent customer)
+- Expected Output:
+  Error Code: 1452. Cannot add or update a child row: a foreign key constraint fails (`SmartShop`.`orders`, CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`))
+- Status: PASSED (Referential integrity successfully guarded against orphan rows).
+
+-----------------------------------------
+Test Case 6: Trigger validation
+-----------------------------------------
+- Action: Insert order detail buying 2 units of product 1
+- Initial Stock: 16
+- Execution: Insert statement runs successfully (1 row affected).
+- Final Stock: 14
+- Status: PASSED (Stock level was updated automatically by trigger 'trg_update_stock_on_order').

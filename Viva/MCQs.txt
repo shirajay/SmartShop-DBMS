@@ -1,0 +1,145 @@
+=========================================
+SMARTSHOP DATABASE PROJECT - COURSE MCQS
+=========================================
+
+Student Name: Shir Ajay
+Enrollment Number: 24s01bca0164
+College: Sigma University
+
+Below are 30 multiple choice questions with answers:
+
+1. Which SQL constraint ensures all values in a column are distinct?
+   A) NOT NULL  B) UNIQUE  C) CHECK  D) FOREIGN KEY
+   Answer: B
+
+2. What does ACID stand for?
+   A) Active, Clean, Implicit, Durable
+   B) Atomicity, Consistency, Isolation, Durability
+   C) Action, Create, Index, DDL
+   Answer: B
+
+3. In MySQL, which engine provides ACID transaction support?
+   A) MyISAM  B) Memory  C) InnoDB  D) CSV
+   Answer: C
+
+4. An entity that resolves a Many-to-Many relationship is called:
+   A) Weak Entity  B) Strong Entity  C) Associative Entity  D) Recursive Entity
+   Answer: C
+
+5. Which command undoes all changes in a transaction?
+   A) COMMIT  B) ROLLBACK  C) SAVEPOINT  D) DELETE
+   Answer: B
+
+6. If a table is in 2NF and has no transitive dependencies, it is in:
+   A) 1NF  B) 2NF  C) 3NF  D) BCNF
+   Answer: C
+
+7. Which join returns all records from the left table and matched records from the right?
+   A) INNER JOIN  B) LEFT JOIN  C) RIGHT JOIN  D) CROSS JOIN
+   Answer: B
+
+8. What SQL clause is used to filter records after aggregate grouping?
+   A) WHERE  B) GROUP BY  C) HAVING  D) ORDER BY
+   Answer: C
+
+9. A trigger is automatically executed in response to:
+   A) A SELECT statement
+   B) DML commands (INSERT, UPDATE, DELETE)
+   C) DDL commands only
+   Answer: B
+
+10. Which SQL operator combines results from two queries and removes duplicate rows?
+    A) UNION ALL  B) UNION  C) JOIN  D) INTERSECT
+    Answer: B
+
+11. To execute a stored procedure, we use the keyword:
+    A) RUN  B) EXECUTE  C) CALL  D) START
+    Answer: C
+
+12. A view is also referred to as a:
+    A) Materialized table  B) Index  C) Virtual Table  D) Temporary table
+    Answer: C
+
+13. What database model represents a data warehouse layout?
+    A) Relational Schema  B) Star Schema  C) Hierarchical Schema  D) Network Schema
+    Answer: B
+
+14. Central table in a Star Schema is called:
+    A) Dimension Table  B) Fact Table  C) Primary Table  D) Link Table
+    Answer: B
+
+15. What does OLAP focus on?
+    A) Operational transactions  B) Fast inserts  C) Analytical processing  D) File storage
+    Answer: C
+
+16. Which constraint checks that a column value fits a custom condition?
+    A) CHECK  B) DEFAULT  C) NOT NULL  D) UNIQUE
+    Answer: A
+
+17. To generate automatic numbering for keys in MySQL, we use:
+    A) AUTO_INCREMENT  B) SEQUENCE  C) IDENTITY  D) SERIAL
+    Answer: A
+
+18. What join performs a Cartesian product of two tables?
+    A) INNER JOIN  B) SELF JOIN  C) CROSS JOIN  D) LEFT JOIN
+    Answer: C
+
+19. Which function returns the current system date and time?
+    A) NOW()  B) DATE()  C) CURDATE()  D) YEAR()
+    Answer: A
+
+20. Which numeric function returns the remainder of a division?
+    A) ROUND()  B) ABS()  C) MOD()  D) DIV()
+    Answer: C
+
+21. What happens in a CASCADE delete?
+    A) Child records are kept as orphans.
+    B) Parent record deletion is blocked.
+    C) Deleting a parent row deletes all linked child rows.
+    Answer: C
+
+22. Transitive dependency means:
+    A) Primary Key -> Non-key column
+    B) Non-key column -> Non-key column
+    C) Composite Key -> Part of key
+    Answer: B
+
+23. Normalization is primarily used to:
+    A) Speed up joins
+    B) Increase redundancy
+    C) Eliminate data anomalies
+    Answer: C
+
+24. Denormalization is done to:
+    A) Improve query read performance
+    B) Ensure 3NF
+    C) Reduce table counts
+    Answer: A
+
+25. The delimiter command in MySQL is used to:
+    A) End a query
+    B) Define a new end-of-statement character for block scripts
+    C) Create comments
+    Answer: B
+
+26. Which aggregate function returns the count of non-null values?
+    A) SUM()  B) COUNT()  C) AVG()  D) MAX()
+    Answer: B
+
+27. If an order is cancelled, a transaction rollback ensures:
+    A) Order is deleted but payments are kept.
+    B) Stock levels and order headers revert back together.
+    C) System restarts.
+    Answer: B
+
+28. In a 1:N relationship, the Foreign Key is placed on:
+    A) The 1 (Parent) side  B) The N (Child) side  C) Both sides
+    Answer: B
+
+29. MySQL Workbench is a:
+    A) Database Engine  B) Graphic User Interface (GUI)  C) Compiler  D) Operating System
+    Answer: B
+
+30. In MySQL, which query is used to update existing records?
+    A) INSERT  B) MODIFY  C) UPDATE  D) ALTER
+    Answer: C

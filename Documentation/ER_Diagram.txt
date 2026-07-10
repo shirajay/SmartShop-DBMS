@@ -1,0 +1,52 @@
+=========================================
+SMARTSHOP DATABASE - TEXTUAL ER DIAGRAM
+=========================================
+
+Student Name: Shir Ajay
+Enrollment Number: 24s01bca0164
+College: Sigma University
+
+-----------------------------------------
+1. Entity-Relationship Layout
+-----------------------------------------
+
+  +--------------+               +--------------+
+  |    Users     | (1)       (N) |    Orders    |
+  |--------------|               |--------------|
+  | PK user_id   |-------------->| FK user_id   |
+  +--------------+               +--------------+
+                                        | (1)
+                                        |
+                                        | (N)
+  +--------------+               +--------------+
+  |   Products   | (1)       (N) |Order_Details |
+  |--------------|               |--------------|
+  | PK product_id|-------------->| FK product_id|
+  | FK cat_id    |               | FK order_id  |
+  | FK supplier_id|              +--------------+
+  +--------------+
+    ^          ^
+    | (N)      | (N)
+    |          |
+    | (1)      | (1)
+  +--------------+               +--------------+
+  |  Categories  |               |  Suppliers   |
+  |--------------|               |--------------|
+  | PK cat_id    |               | PK supplier_id|
+  +--------------+               +--------------+
+
+  +--------------+               +--------------+
+  |    Orders    | (1)       (1) |   Payments   |
+  |--------------|               |--------------|
+  | PK order_id  |-------------->| FK order_id  |
+  +--------------+               +--------------+
+
+-----------------------------------------
+2. Relationship Cardinalities
+-----------------------------------------
+- Users to Orders (1:N): One customer can place zero or many orders. Each order belongs to exactly one customer.
+- Categories to Products (1:N): One category can classify zero or many products. Each product belongs to exactly one category.
+- Suppliers to Products (1:N): One supplier can provide zero or many products. Each product is supplied by exactly one supplier.
+- Orders to Order_Details (1:N): One order can have one or many detail rows. Each detail row is part of exactly one order.
+- Products to Order_Details (1:N): One product can appear in zero or many order details rows.
+- Orders to Payments (1:1): One order has at most one payment record.

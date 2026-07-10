@@ -1,0 +1,99 @@
+=========================================
+SMARTSHOP DATABASE PROJECT - VIVA PREPARATION QUESTIONS
+=========================================
+
+Student Name: Shir Ajay
+Enrollment Number: 24s01bca0164
+College: Sigma University
+
+Below are 30 essential Viva questions and answers for BCA Sem-4 Advanced DBMS:
+
+1. What is the title of your project?
+   Ans: SmartShop – E-Commerce Database Management System.
+
+2. Which database engine did you use for this project?
+   Ans: MySQL Server 8.0, using the InnoDB storage engine.
+
+3. Why did you choose the InnoDB storage engine?
+   Ans: Because InnoDB supports transaction management (ACID properties) and referential integrity (foreign key constraints).
+
+4. How many tables are in your database? Name them.
+   Ans: 7 tables: Users, Categories, Suppliers, Products, Orders, Order_Details, and Payments.
+
+5. What is the purpose of the Order_Details table?
+   Ans: It acts as an associative entity to resolve the Many-to-Many relationship between Orders and Products.
+
+6. What is a Primary Key? Which ones are used in your project?
+   Ans: A unique identifier for records in a table. We use auto-incremented integers like 'user_id', 'product_id', and 'order_id'.
+
+7. What is a Foreign Key? Give an example from your project.
+   Ans: A column that establishes a link between data in two tables. For example, 'category_id' in Products references 'category_id' in Categories.
+
+8. What is Normalization? Up to which level is your database normalized?
+   Ans: A database design technique that reduces redundancy and dependency. Our database is normalized up to the Third Normal Form (3NF).
+
+9. What is First Normal Form (1NF)?
+   Ans: A relation is in 1NF if all attributes contain atomic (indivisible) values, and there are no repeating groups.
+
+10. What is Second Normal Form (2NF)?
+    Ans: A relation is in 2NF if it is in 1NF and all non-key attributes are fully dependent on the primary key (no partial dependencies).
+
+11. What is Third Normal Form (3NF)?
+    Ans: A relation is in 3NF if it is in 2NF and there are no transitive dependencies (non-key columns must only depend on the primary key).
+
+12. What is an ER Diagram?
+    Ans: Entity-Relationship Diagram; a graphical representation of entities and their relationships.
+
+13. What is a database Trigger?
+    Ans: A precompiled SQL block that automatically executes in response to certain events (INSERT, UPDATE, DELETE) on a table.
+
+14. How did you use triggers in your project?
+    Ans: We created an AFTER INSERT trigger on Order_Details to automatically decrease a product's stock when ordered.
+
+15. What is a Stored Procedure?
+    Ans: A reusable collection of SQL statements saved in the database server, executed via the CALL keyword.
+
+16. What is the difference between a Stored Procedure and a Function?
+    Ans: Procedures may or may not return values and can have IN/OUT parameters. Functions must return a single value and cannot run DML commands.
+
+17. What are Views? Are they physical tables?
+    Ans: Virtual tables defined by a query. They do not store data physically; they fetch it from underlying base tables dynamically.
+
+18. What views did you create in SmartShop?
+    Ans: Customer_Order_Summary, Top_Products, and Monthly_Sales.
+
+19. What is a transaction?
+    Ans: A logical unit of work that must succeed completely or fail completely to ensure data consistency.
+
+20. What is COMMIT and ROLLBACK?
+    Ans: COMMIT saves transaction changes permanently. ROLLBACK undoes all changes since the transaction started.
+
+21. What are ACID properties?
+    Ans: Atomicity, Consistency, Isolation, and Durability.
+
+22. How did you emulate INTERSECT in MySQL?
+    Ans: By using the IN clause in subqueries.
+
+23. How did you emulate EXCEPT in MySQL?
+    Ans: By using the NOT IN clause in subqueries.
+
+24. What is the difference between UNION and UNION ALL?
+    Ans: UNION combines results and removes duplicate rows. UNION ALL combines results and includes duplicates.
+
+25. What is a Self Join?
+    Ans: A join where a table is joined with itself (using aliases) to compare rows within the same table.
+
+26. What is a Star Schema?
+    Ans: A multidimensional schema design for data warehouses containing a central Fact Table referencing Dimension Tables.
+
+27. Name the fact and dimension tables you created.
+    Ans: Fact Table: Sales_Fact. Dimension Tables: Dim_Product, Dim_Customer, and Dim_Date.
+
+28. What is the difference between OLTP and OLAP?
+    Ans: OLTP (On-Line Transaction Processing) handles operational day-to-day queries. OLAP (On-Line Analytical Processing) handles data warehouse queries for decision support.
+
+29. What is Data Mining? Give one query example from your project.
+    Ans: Finding hidden patterns or insights in data. Example: Finding repeat customers who ordered more than once.
+
+30. How would you distribute this database?
+    Ans: By horizontally partitioning data (sharding) across cities like Vadodara, Ahmedabad, and Surat, and using a head office to consolidate.

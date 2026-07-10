@@ -1,0 +1,39 @@
+=========================================
+SMARTSHOP DATABASE - NORMALIZATION REPORT
+=========================================
+
+To prevent database anomalies (insertion, deletion, and update errors) and reduce data redundancy, the SmartShop schema has been designed in compliance with standard normalization rules up to the Third Normal Form (3NF).
+
+-----------------------------------------
+1. First Normal Form (1NF)
+-----------------------------------------
+Rule: A table is in 1NF if:
+- There are no repeating groups or nested tables.
+- All column values are atomic (indivisible).
+- Each row has a unique identifier (Primary Key).
+
+Compliance in SmartShop:
+- All 7 tables (Users, Categories, Suppliers, Products, Orders, Order_Details, Payments) have defined primary keys.
+- Every attribute contains a single atomic value (e.g. name, price, phone, email). No column stores arrays or comma-separated lists of values.
+
+-----------------------------------------
+2. Second Normal Form (2NF)
+-----------------------------------------
+Rule: A table is in 2NF if:
+- It is in 1NF.
+- There are no partial dependencies (every non-key attribute must depend on the entire primary key, not a part of it).
+
+Compliance in SmartShop:
+- For tables with single-column primary keys (Users, Categories, Suppliers, Products, Orders, Payments), partial dependency is mathematically impossible because the key cannot be divided.
+- In the Order_Details table, the composite business key is (order_id, product_id). The non-key attributes 'quantity' and 'unit_price' depend on the combination of BOTH attributes, not just one of them. For instance, quantity represents the quantity of a specific product within a specific order. Hence, it is in 2NF.
+
+-----------------------------------------
+3. Third Normal Form (3NF)
+-----------------------------------------
+Rule: A table is in 3NF if:
+- It is in 2NF.
+- There are no transitive dependencies (no non-key attribute depends on another non-key attribute; they must only depend on the primary key).
+
+Compliance in SmartShop:
+- In all tables, non-key columns depend directly on the primary key. For example, in Users, 'first_name', 'email', and 'city' depend directly on 'user_id'. There are no attributes that depend on another non-key attribute. 
+- In Products, price depends on product_id, not on category_id or supplier_id. Therefore, the schema is in 3NF.

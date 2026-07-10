@@ -1,0 +1,43 @@
+=========================================
+SMARTSHOP DATABASE PROJECT - INTERVIEW PREPARATION
+=========================================
+
+Student Name: Shir Ajay
+Enrollment Number: 24s01bca0164
+College: Sigma University
+
+Below are 10 core Database Interview questions and conceptual answers:
+
+1. What is the main difference between OLTP and OLAP databases?
+   - OLTP (On-Line Transaction Processing) systems support operational, day-to-day transaction executions (like registering users or placing orders). They are highly normalized to ensure fast inserts and updates.
+   - OLAP (On-Line Analytical Processing) systems support decision-making reports and strategic analysis (like yearly sales growth trends). They are denormalized (e.g. Star Schema) to speed up complex read-heavy reports.
+
+2. Explain Normalization vs Denormalization.
+   - Normalization divides large tables to minimize redundancy and prevent anomalies. It is optimized for write operations.
+   - Denormalization introduces controlled redundancy by combining tables to reduce the number of joins, optimizing read performance for reports.
+
+3. What are Indexes and how do they speed up search?
+   - Indexes are special data structures (e.g., B-Trees) stored alongside tables. They act like a book index, allowing the database engine to find specific records quickly without scanning the entire table (Sequential Scan).
+
+4. What is a Transitive Dependency?
+   - A dependency where a non-key attribute 'B' depends on another non-key attribute 'C', which in turn depends on the Primary Key 'A' (A -> C -> B). Third Normal Form (3NF) eliminates this.
+
+5. What is referential integrity?
+   - A state where every foreign key value references a valid, existing primary key value in the parent table. It prevents the creation of orphan child records.
+
+6. Why are database triggers used, and what are their drawbacks?
+   - Triggers automate actions (like logging audit trails or adjusting stock inventory) directly on the engine level, ensuring security.
+   - Drawbacks: They run invisibly, making debugging difficult, and can degrade performance if they run complex logic on every insert.
+
+7. What is the difference between a Clustered and a Non-Clustered index?
+   - A Clustered Index determines the physical order of data rows in a table (only one clustered index per table, usually the primary key).
+   - A Non-Clustered index is a separate structure containing a sorted key list pointing to the physical locations of data rows.
+
+8. Explain the execution order of a standard SQL statement.
+   - It runs in this logical sequence: FROM -> ON -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> DISTINCT -> ORDER BY -> LIMIT.
+
+9. What is a database transaction deadlock?
+   - A situation where two transactions hold locks on separate resources and are waiting for each other to release their locks, causing both to pause indefinitely. Databases detect this and roll back one transaction.
+
+10. What is database Sharding?
+    - A horizontal partitioning method where data rows are split and stored across separate database instances or servers (nodes) based on a routing key (e.g., sharding by user city location).

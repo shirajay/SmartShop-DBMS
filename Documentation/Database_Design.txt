@@ -1,0 +1,82 @@
+=========================================
+SMARTSHOP DATABASE - DATA DICTIONARY DESIGN
+=========================================
+
+This document lists the detailed structures of the 7 relational tables implemented in the SmartShop system.
+
+-----------------------------------------
+Table 1: Users
+-----------------------------------------
+Stores profile details of registered shopping customers.
+- user_id           : INT, AUTO_INCREMENT, Primary Key. Unique shopper ID.
+- first_name        : VARCHAR(50), NOT NULL. Customer first name.
+- last_name         : VARCHAR(50), NOT NULL. Customer last name.
+- email             : VARCHAR(100), UNIQUE, NOT NULL. Must be valid email structure.
+- phone             : VARCHAR(15), UNIQUE. Primary contact number.
+- address           : VARCHAR(255), NOT NULL. Delivery address.
+- city              : VARCHAR(50), NOT NULL. Customer city.
+- state             : VARCHAR(50), DEFAULT 'Gujarat'. State.
+- zip_code          : VARCHAR(10), NOT NULL. Postal code.
+- registration_date : TIMESTAMP, DEFAULT CURRENT_TIMESTAMP. Registration timestamp.
+
+-----------------------------------------
+Table 2: Categories
+-----------------------------------------
+Stores product classification listings.
+- category_id       : INT, AUTO_INCREMENT, Primary Key. Unique category ID.
+- category_name     : VARCHAR(50), UNIQUE, NOT NULL. Name of category.
+- description       : VARCHAR(255). Category details.
+
+-----------------------------------------
+Table 3: Suppliers
+-----------------------------------------
+Stores contact profiles of suppliers providing products.
+- supplier_id       : INT, AUTO_INCREMENT, Primary Key. Unique supplier identifier.
+- supplier_name     : VARCHAR(100), UNIQUE, NOT NULL. Trading name.
+- contact_name      : VARCHAR(50), NOT NULL. Contact person name.
+- phone             : VARCHAR(15), UNIQUE, NOT NULL. Phone contact.
+- email             : VARCHAR(100), UNIQUE, NOT NULL. Email contact.
+- city              : VARCHAR(50), NOT NULL. Supplier base location.
+
+-----------------------------------------
+Table 4: Products
+-----------------------------------------
+Stores catalog information.
+- product_id        : INT, AUTO_INCREMENT, Primary Key.
+- product_name      : VARCHAR(100), NOT NULL. Brand product name.
+- category_id       : INT, NOT NULL. Foreign Key referencing Categories(category_id).
+- supplier_id       : INT, NOT NULL. Foreign Key referencing Suppliers(supplier_id).
+- price             : DECIMAL(10,2), NOT NULL. Price (must be >= 0.00).
+- stock_quantity    : INT, DEFAULT 0. Available quantity (must be >= 0).
+- description       : TEXT. Product specification details.
+
+-----------------------------------------
+Table 5: Orders
+-----------------------------------------
+Stores general order details placed by customers.
+- order_id          : INT, AUTO_INCREMENT, Primary Key.
+- user_id           : INT, NOT NULL. Foreign Key referencing Users(user_id).
+- order_date        : DATETIME, DEFAULT CURRENT_TIMESTAMP. Order date.
+- status            : VARCHAR(20), DEFAULT 'Pending'. (Pending, Shipped, Delivered, Cancelled).
+- shipping_address  : VARCHAR(255), NOT NULL. Target delivery address.
+
+-----------------------------------------
+Table 6: Order_Details
+-----------------------------------------
+Stores list items included in each order (Many-to-Many resolver).
+- order_detail_id   : INT, AUTO_INCREMENT, Primary Key.
+- order_id          : INT, NOT NULL. Foreign Key referencing Orders(order_id) ON DELETE CASCADE.
+- product_id        : INT, NOT NULL. Foreign Key referencing Products(product_id).
+- quantity          : INT, NOT NULL (must be > 0). Number of units.
+- unit_price        : DECIMAL(10,2), NOT NULL (must be >= 0.00). Price at purchase time.
+
+-----------------------------------------
+Table 7: Payments
+-----------------------------------------
+Stores invoice and payment ledger logs.
+- payment_id        : INT, AUTO_INCREMENT, Primary Key.
+- order_id          : INT, NOT NULL. Foreign Key referencing Orders(order_id) ON DELETE CASCADE.
+- payment_date      : DATETIME, DEFAULT CURRENT_TIMESTAMP. Payment date.
+- amount            : DECIMAL(10,2), NOT NULL (must be >= 0.00). Paid amount.
+- payment_method    : VARCHAR(30), NOT NULL. (Credit Card, Debit Card, Net Banking, UPI, Cash on Delivery).
+- status            : VARCHAR(20), DEFAULT 'Pending'. (Pending, Completed, Failed).
